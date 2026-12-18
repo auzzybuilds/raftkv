@@ -1,0 +1,20 @@
+# Build outputs
+/raftkv
+/raftctl
+/benchload
+/bin/
+*.exe
+*.test
+*.out
+coverage.out
+coverage.html
+
+# Local Raft data
+/data/
+*.wal
+*.duckdb
+
+# Editor/OS noise
+.DS_Store
+.idea/
+.vscode/
