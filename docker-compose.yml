@@ -1,0 +1,59 @@
+services:
+  raftkv1:
+    build: .
+    command:
+      - --id=1
+      - --addr=0.0.0.0:8081
+      - --peers=1=http://raftkv1:8081,2=http://raftkv2:8081,3=http://raftkv3:8081
+      - --data=/data
+    ports:
+      - "8081:8081"
+    volumes:
+      - raftkv1-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:8081/healthz"]
+      interval: 5s
+      timeout: 2s
+      retries: 12
+    restart: unless-stopped
+
+  raftkv2:
+    build: .
+    command:
+      - --id=2
+      - --addr=0.0.0.0:8081
+      - --peers=1=http://raftkv1:8081,2=http://raftkv2:8081,3=http://raftkv3:8081
+      - --data=/data
+    ports:
+      - "8082:8081"
+    volumes:
+      - raftkv2-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:8081/healthz"]
+      interval: 5s
+      timeout: 2s
+      retries: 12
+    restart: unless-stopped
+
+  raftkv3:
+    build: .
+    command:
+      - --id=3
+      - --addr=0.0.0.0:8081
+      - --peers=1=http://raftkv1:8081,2=http://raftkv2:8081,3=http://raftkv3:8081
+      - --data=/data
+    ports:
+      - "8083:8081"
+    volumes:
+      - raftkv3-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:8081/healthz"]
+      interval: 5s
+      timeout: 2s
+      retries: 12
+    restart: unless-stopped
+
+volumes:
+  raftkv1-data:
+  raftkv2-data:
+  raftkv3-data:

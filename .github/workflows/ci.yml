@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Format, vet, race tests, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Check formatting
+        run: |
+          unformatted="$(gofmt -l .)"
+          if [ -n "$unformatted" ]; then
+            echo "These files need gofmt:"
+            echo "$unformatted"
+            exit 1
+          fi
+      - name: Vet
+        run: go vet ./...
+      - name: Test with race detector
+        run: go test -race -count=1 ./...
+      - name: Build
+        run: go build ./...
+      - name: Benchmark smoke run
+        run: go test -run '^$' -bench 'Benchmark(KVApply|ProposeSingleNode)$' -benchtime=10x ./internal/raft
+
+  docker:
+    name: Docker build and compose validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Compose file
+        run: docker compose config --quiet
+      - name: Build image
+        run: docker build -t raftkv:ci .
+      - name: Run container and smoke test
+        run: |
+          set -euo pipefail
+          docker run -d --name raftkv-smoke -p 127.0.0.1:18081:8081 raftkv:ci \
+            --id=1 --addr=0.0.0.0:8081 --peers=1=http://127.0.0.1:8081 --data=/data
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18081/healthz >/dev/null 2>&1; then
+              break
+            fi
+            sleep 1
+          done
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18081/status | grep -q '"role":"leader"'; then
+              break
+            fi
+            sleep 1
+          done
+          curl -fsS -X PUT http://127.0.0.1:18081/kv/smoke -d 'ok' | grep -q '"value":"ok"'
+          test "$(curl -fsS http://127.0.0.1:18081/kv/smoke)" = "ok"
+          echo "Container smoke test passed"
+      - name: Container logs on failure
+        if: failure()
+        run: docker logs raftkv-smoke || true
+      - name: Stop container
+        if: always()
+        run: docker rm -f raftkv-smoke || true
