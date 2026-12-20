@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="510" viewBox="0 0 1180 510" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#0a0e14"/></linearGradient></defs>
+<rect width="1180" height="510" rx="14" fill="url(#bg)" stroke="#30363d"/>
+<rect width="1180" height="42" rx="14" fill="#161b22"/><rect y="28" width="1180" height="14" fill="#161b22"/>
+<circle cx="26" cy="21" r="6" fill="#ff5f56"/>
+<circle cx="48" cy="21" r="6" fill="#ffbd2e"/>
+<circle cx="70" cy="21" r="6" fill="#27c93f"/>
+<text x="590.0" y="26" text-anchor="middle" fill="#8b949e" font-size="13">three-node raftkv cluster — put, follower-redirect get, CAS, status</text>
+<text x="28" y="70" fill="#7ee787">$ raftctl --addr http://127.0.0.1:18081 put greeting &quot;hello raft&quot;</text>
+<text x="28" y="94" fill="#79c0ff">{&quot;index&quot;:2,&quot;key&quot;:&quot;greeting&quot;,&quot;value&quot;:&quot;hello raft&quot;}</text>
+<text x="28" y="118" fill="#e6edf3"></text>
+<text x="28" y="142" fill="#7ee787">$ raftctl --addr http://127.0.0.1:18082 get greeting   # follower redirects to leader</text>
+<text x="28" y="166" fill="#e6edf3">hello raft</text>
+<text x="28" y="190" fill="#e6edf3"></text>
+<text x="28" y="214" fill="#7ee787">$ raftctl --addr http://127.0.0.1:18083 cas counter --new 1   # create only if absent</text>
+<text x="28" y="238" fill="#79c0ff">{&quot;index&quot;:3,&quot;key&quot;:&quot;counter&quot;,&quot;value&quot;:&quot;1&quot;}</text>
+<text x="28" y="262" fill="#e6edf3"></text>
+<text x="28" y="286" fill="#7ee787">$ raftctl --addr http://127.0.0.1:18083 cas counter --old 1 --new 2</text>
+<text x="28" y="310" fill="#79c0ff">{&quot;index&quot;:4,&quot;key&quot;:&quot;counter&quot;,&quot;value&quot;:&quot;2&quot;}</text>
+<text x="28" y="334" fill="#e6edf3"></text>
+<text x="28" y="358" fill="#7ee787">$ curl -sL http://127.0.0.1:18081/status</text>
+<text x="28" y="382" fill="#79c0ff">{&quot;id&quot;:&quot;1&quot;,&quot;role&quot;:&quot;follower&quot;,&quot;term&quot;:1,&quot;leader_id&quot;:&quot;2&quot;,&quot;commit_index&quot;:3,&quot;last_applied&quot;:3,&quot;last_log_index&quot;:4,&quot;last_log_term&quot;:1,&quot;snapshot_index&quot;:0,&quot;voted_for&quot;:&quot;2&quot;,&quot;leader_addr&quot;:&quot;http://127.0.0.1:18082&quot;}</text>
+</svg>
