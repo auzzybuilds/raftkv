@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/auzzybuilds/raftkv/internal/kv"
+	"github.com/verkstaddev/raftkv/internal/kv"
 )
 
 func benchCommand(b *testing.B, key, value string) []byte {

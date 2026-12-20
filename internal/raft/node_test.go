@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/auzzybuilds/raftkv/internal/kv"
+	"github.com/verkstaddev/raftkv/internal/kv"
 )
 
 func kvCmd(t *testing.T, c kv.Command) []byte {

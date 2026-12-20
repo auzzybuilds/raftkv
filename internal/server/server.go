@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/auzzybuilds/raftkv/internal/kv"
-	"github.com/auzzybuilds/raftkv/internal/raft"
+	"github.com/verkstaddev/raftkv/internal/kv"
+	"github.com/verkstaddev/raftkv/internal/raft"
 )
 
 // Config configures the HTTP server.

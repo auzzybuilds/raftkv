@@ -15,9 +15,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/auzzybuilds/raftkv/internal/kv"
-	"github.com/auzzybuilds/raftkv/internal/raft"
-	"github.com/auzzybuilds/raftkv/internal/server"
+	"github.com/verkstaddev/raftkv/internal/kv"
+	"github.com/verkstaddev/raftkv/internal/raft"
+	"github.com/verkstaddev/raftkv/internal/server"
 )
 
 func main() {

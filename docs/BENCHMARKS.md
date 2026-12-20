@@ -25,14 +25,14 @@ Raw output:
 ```text
 goos: linux
 goarch: amd64
-pkg: github.com/auzzybuilds/raftkv/internal/raft
+pkg: github.com/verkstaddev/raftkv/internal/raft
 cpu: AMD Ryzen 7 3800X 8-Core Processor
 BenchmarkKVApply-2                  897591      1389 ns/op     368 B/op       9 allocs/op
 BenchmarkStoreAppendSync-2            2311    601375 ns/op     431 B/op       4 allocs/op
 BenchmarkProposeSingleNode-2          1962    595935 ns/op    1558 B/op      26 allocs/op
 BenchmarkReadIndexSingleNode-2     2212075       555.1 ns/op     272 B/op       4 allocs/op
 PASS
-ok      github.com/auzzybuilds/raftkv/internal/raft   7.231s
+ok      github.com/verkstaddev/raftkv/internal/raft   7.231s
 ```
 
 What each benchmark does:
